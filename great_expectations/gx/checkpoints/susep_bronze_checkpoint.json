@@ -1,0 +1,18 @@
+{
+  "actions": [
+    {
+      "name": "update_data_docs",
+      "site_names": [],
+      "type": "update_data_docs"
+    }
+  ],
+  "id": "15612e3f-1570-4204-b2da-2d38f75d90ea",
+  "name": "susep_bronze_checkpoint",
+  "result_format": "SUMMARY",
+  "validation_definitions": [
+    {
+      "id": "9ac778f8-3382-4285-9a47-5b0bd7ebdfb5",
+      "name": "susep_bronze_validation"
+    }
+  ]
+}

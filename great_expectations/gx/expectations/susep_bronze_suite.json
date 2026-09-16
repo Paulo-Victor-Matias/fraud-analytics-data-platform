@@ -1,0 +1,99 @@
+{
+  "expectations": [
+    {
+      "id": "34e134ca-f4c8-482a-9152-e3b3fdb0726a",
+      "kwargs": {
+        "column": "damesano"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "845fcbee-a77b-40ab-9475-79dbd263a3c6",
+      "kwargs": {
+        "column": "coenti"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "afeaff8d-5b33-4ce3-954e-fa3f45e397d0",
+      "kwargs": {
+        "column": "cogrupo"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "0451b2be-b521-4264-a961-db765bbcf346",
+      "kwargs": {
+        "column": "coramo"
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_not_be_null"
+    },
+    {
+      "id": "dcbd60ad-35d8-49b6-91d9-e89dd687b472",
+      "kwargs": {
+        "column": "damesano",
+        "type_list": [
+          "INTEGER",
+          "BIGINT",
+          "NUMERIC"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "cfd7efb6-002f-4fab-bba4-79dadb7406b6",
+      "kwargs": {
+        "column": "coenti",
+        "type_list": [
+          "INTEGER",
+          "BIGINT",
+          "NUMERIC"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_in_type_list"
+    },
+    {
+      "id": "8fd16b30-55cc-4c11-9544-69a5c48abb8f",
+      "kwargs": {
+        "column_list": [
+          "damesano",
+          "coenti",
+          "cogrupo",
+          "coramo"
+        ]
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_compound_columns_to_be_unique"
+    },
+    {
+      "id": "93ffc421-5661-4793-aff0-15bdace7fd35",
+      "kwargs": {
+        "column": "damesano",
+        "max_value": 202612.0,
+        "min_value": 199501.0
+      },
+      "meta": {},
+      "severity": "critical",
+      "type": "expect_column_values_to_be_between"
+    }
+  ],
+  "id": "5e8aa81c-07bd-4076-8863-32bf832bf180",
+  "meta": {
+    "great_expectations_version": "1.23.0"
+  },
+  "name": "susep_bronze_suite",
+  "notes": null
+}

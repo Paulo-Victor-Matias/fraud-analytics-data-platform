@@ -1,0 +1,22 @@
+{
+  "data": {
+    "asset": {
+      "id": "7ba61873-7434-4ea9-b937-982e0bfecb52",
+      "name": "susep_bronze_asset"
+    },
+    "batch_definition": {
+      "id": "5c72484a-1a49-43e9-9df7-645c169c070a",
+      "name": "FULL_TABLE"
+    },
+    "datasource": {
+      "id": "0e4faa4d-251b-43fa-96f0-172587cb33ce",
+      "name": "postgres_bronze"
+    }
+  },
+  "id": "9ac778f8-3382-4285-9a47-5b0bd7ebdfb5",
+  "name": "susep_bronze_validation",
+  "suite": {
+    "id": "5e8aa81c-07bd-4076-8863-32bf832bf180",
+    "name": "susep_bronze_suite"
+  }
+}
