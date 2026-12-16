@@ -42,3 +42,11 @@ A combinação `damesano + coenti + cogrupo + coramo` é única em toda a base �
 - Great Expectations 1.23.0 (GX Core, API `data_sources` / `suites` / `ValidationDefinition` / `Checkpoint`)
 - Conexão via SQLAlchemy sobre PostgreSQL (schema `bronze`)
 - Data Docs gerados em `great_expectations/uncommitted/data_docs/local_site/index.html`
+
+## Investigação dos nulos em `coramo` (16/12/2026)
+
+- Consulta: `SELECT * FROM bronze.susep_seguros WHERE coramo IS NULL;`
+- Resultado: 2 linhas (entidade 5321, grupo 99999, períodos 199503 e 199504).
+- Todas as colunas de valores (prêmios, sinistros, despesas) estão zeradas.
+- Conclusão: registros vazios, sem informação financeira. A remoção na Silver (Sprint 5) foi segura.
+- Validação cruzada: Bronze 1.784.838 linhas, Silver 1.784.836 linhas (diferença = 2).
