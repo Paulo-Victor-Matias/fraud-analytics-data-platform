@@ -1,6 +1,6 @@
 # Sprint 7: Modelagem Dimensional (Gold) - achados e decisões (16/12/2026)
 
-Status: planejamento. Nenhum código Gold escrito.
+Status: concluída em 29/12/2026. Camada Gold construída e validada.
 
 ## Achados de dados
 1. `coramo` nulo: 2 linhas zeradas (entidade 5321, 1995). Remoção segura.
