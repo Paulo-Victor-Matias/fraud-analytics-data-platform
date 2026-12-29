@@ -12,7 +12,7 @@ Status: planejamento. Nenhum código Gold escrito.
 7. View `vw_sinistralidade_anual` (ocorrido/ganho) vale a partir de 2014; mostra 0% falso em 1995-2012.
 8. Fraude: `Time` em segundos (0 a 172.792, ~48h): não liga à `dim_tempo` mensal.
 
-## Decisões propostas (aguardam aprovação)
+## Decisões (aprovadas em 17/12/2026)
 - Duas fatos: `fato_producao_uf` (UF2, 2003+) e `fato_contabil` (Ses_seguros, 1995+, regra por período).
 - Regra de sinistro: até 201311 `sinistro_direto`; de 201312 `sinistro_ocorrido`.
 - `dim_estado` da UF2; `dim_empresa` de `susep_cias`; `dim_produto` de `susep_ramos` + "ramo legado"; `dim_tempo` mensal 199501-202603.
@@ -48,5 +48,10 @@ A coluna `sinistro_apurado` usa `sinistro_direto` até 201311 e `sinistro_ocorri
 
 ### Pendências conhecidas
 - Diferença de 7 a 9% no sinistro entre UF2 e Ses_seguros em 2009 a 2013, sem explicação.
-- A view `bronze.vw_sinistralidade_anual` mostra 0% falso de 1995 a 2012 e precisa usar a regra por período.
+- (Resolvido em 29/12/2026) View `bronze.vw_sinistralidade_anual` corrigida com a regra por período; ver seção abaixo.
 - Decidir se a Gold será carregada no PostgreSQL para o dashboard da Sprint 12.
+## Correção da view de sinistralidade (29/12/2026)
+- Problema: a view usava só `sinistro_ocorrido`, preenchido a partir de 201312. Resultado: 0% de 1995 a 2012 e 4,8% em 2013 (1 mês de sinistro sobre 12 de prêmio).
+- Correção: `sinistro_direto` até 201311 e `sinistro_ocorrido` de 201312 em diante, com a regra aplicada mês a mês, dentro da soma.
+- Validação: 2013 passou de 4,8% para 48,1% (Gold: 48,2%); 2014 a 2016 não mudaram.
+- A view só inclui seguradoras com prêmio ganho anual acima de R$ 5 milhões, o que explica a pequena diferença para a Gold.
